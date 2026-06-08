@@ -23,7 +23,7 @@ public class LoggingFilter implements Filter {
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
-        System.out.println("Request URL : " + httpServletRequest.getRequestURI()); // Eg: /weather/all
+        System.out.println("<---LoginFilter---> Request URL : " + httpServletRequest.getRequestURI()); // Eg: /weather/all
         filterChain.doFilter(servletRequest, servletResponse);
     }
 
