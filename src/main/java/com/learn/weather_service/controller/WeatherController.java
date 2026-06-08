@@ -44,4 +44,10 @@ public class WeatherController {
         weatherService.deleteWeather(city);
         return "Weather data for " + city + "has been deleted";
     }
+
+    @GetMapping("/health")
+    public String getHealth(){
+        return "Healthy";
+    }
+
 }
