@@ -37,10 +37,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
         if(Objects.nonNull(username) && Objects.isNull(SecurityContextHolder.getContext().getAuthentication())){
             // fetch user by username
-            UserDetails userDetails =customUserDetailsService.loadUserByUsername(username);
+            UserDetails userDetails =customUserDetailsService.loadUserByUsername(username);//
             // validate the token
             if(jwtUtil.isValidateToken(username, userDetails, token)){
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());//Here we set, userDetails.getAuthorities. it is used in .hasAuthorities() method in RequestMatches in SecurityConfig
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));//setting additional request related data to authToken for further auditing purpose
                 // set to spring context
                 SecurityContextHolder.getContext().setAuthentication(authToken);// here 'authToken' act as the Principal object

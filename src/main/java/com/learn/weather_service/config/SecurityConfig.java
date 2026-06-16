@@ -1,10 +1,13 @@
 package com.learn.weather_service.config;
 
+import com.learn.weather_service.enums.Permissions;
+import com.learn.weather_service.enums.Role;
 import com.learn.weather_service.filters.JwtAuthFilter;
 import com.learn.weather_service.service.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -25,6 +28,14 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthFilter jwtAuthFilter;
 
+    /**
+     * We comes to an assumption,
+     * all GET requests should be accessible by USER
+     * all POST, DELETE requests should be accessible by ADMIN in cluding GET
+     * @param http
+     * @return
+     * @throws Exception
+     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -35,8 +46,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/authenticate").permitAll() // if you add "/authenticate/" its not working
-                        .anyRequest().authenticated())
-                .httpBasic(withDefaults());
+                        //what below command says, -> if the request is GET, and pattern is /weather/**, then allow to enter if user has WEATHER_READ permission
+                        .requestMatchers(HttpMethod.GET,"/weather/**").hasAuthority(Permissions.WEATHER_READ.name()) // getAuthorities() bean defined in the User object is used for this.
+                        // values for that get populated when creating User object by extracting the username from jwt token
+                        //what below command says, -> if the request is POST, and pattern is /weather/**, then allow to enter if user has WEATHER_WRITE permission
+                        .requestMatchers(HttpMethod.POST,"/weather/**").hasAuthority(Permissions.WEATHER_WRITE.name())
+                        //what below command says, -> if the request is DELETE, and pattern is /weather/**, then allow to enter if user has WEATHER_DELETE permission
+                        .requestMatchers(HttpMethod.DELETE,"/weather/**").hasAuthority(Permissions.WEATHER_DELETE.name())
+                        .anyRequest().authenticated());
         //adding the jwtAuthFilter before the UsernamePasswordAuthenticationFilter
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

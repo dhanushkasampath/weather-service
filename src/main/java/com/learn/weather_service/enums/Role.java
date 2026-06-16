@@ -1,0 +1,21 @@
+package com.learn.weather_service.enums;
+
+import java.util.Set;
+
+/**
+ * Here we assign permissions to roles
+ */
+public enum Role {
+    ADMIN(Set.of(Permissions.WEATHER_READ, Permissions.WEATHER_WRITE, Permissions.WEATHER_DELETE)),
+    USER(Set.of(Permissions.WEATHER_READ));
+
+    private final Set<Permissions> permissions;
+
+    Role(Set<Permissions> permissions) {
+        this.permissions = permissions;
+    }
+
+    public Set<Permissions> getPermissions(){
+        return permissions;
+    }
+}

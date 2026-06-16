@@ -1,6 +1,7 @@
 package com.learn.weather_service.service;
 
 import com.learn.weather_service.entity.Users;
+import com.learn.weather_service.enums.Role;
 import com.learn.weather_service.repository.UserDetailsRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -17,10 +18,20 @@ public class AdminUserInitializer {
                 Users admin = new Users();
                 admin.setUsername("admin");
                 admin.setPassword(passwordEncoder.encode("admin123"));
-                admin.setRole("ROLE_ADMIN");
+                admin.setRole(Role.ADMIN);
 
                 userDetailsRepository.save(admin);
                 System.out.println("Default admin user created!");
+
+            }
+            if(userDetailsRepository.findByUsername("user").isEmpty()){
+                Users admin = new Users();
+                admin.setUsername("user");
+                admin.setPassword(passwordEncoder.encode("user123"));
+                admin.setRole(Role.USER);
+
+                userDetailsRepository.save(admin);
+                System.out.println("Default user created!");
 
             }
         };
