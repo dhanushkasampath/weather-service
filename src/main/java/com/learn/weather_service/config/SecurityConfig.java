@@ -48,7 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/authenticate").permitAll() // if you add "/authenticate/" its not working
                         //what below command says, -> if the request is GET, and pattern is /weather/**, then allow to enter if user has WEATHER_READ permission
                         .requestMatchers(HttpMethod.GET,"/weather/**").hasAuthority(Permissions.WEATHER_READ.name()) // getAuthorities() bean defined in the User object is used for this.
-                        // values for that get populated when creating User object by extracting the username from jwt token
+                        // values for that get populated when creating UserDetail object after extracting the username from jwt token and validating it with the values in DB, at our custom JwtAuthFilter
                         //what below command says, -> if the request is POST, and pattern is /weather/**, then allow to enter if user has WEATHER_WRITE permission
                         .requestMatchers(HttpMethod.POST,"/weather/**").hasAuthority(Permissions.WEATHER_WRITE.name())
                         //what below command says, -> if the request is DELETE, and pattern is /weather/**, then allow to enter if user has WEATHER_DELETE permission
