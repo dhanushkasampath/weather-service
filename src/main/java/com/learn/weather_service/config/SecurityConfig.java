@@ -43,6 +43,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/authenticate").permitAll() // if you add "/authenticate/" its not working
+                        .requestMatchers("/api/user/register").permitAll()
                         .anyRequest().authenticated());
         //adding the jwtAuthFilter before the UsernamePasswordAuthenticationFilter
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
