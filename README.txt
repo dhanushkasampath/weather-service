@@ -40,3 +40,7 @@ So we allow only user with that defined authorities to access this endpoint.
 
 That is the whole story of authorization
 
+7) Method Security
+Simply method security is adding the @PreAuthorize and @PostAuthorize annotation at method level defining user
+with which permissions can access this endpoint
+
